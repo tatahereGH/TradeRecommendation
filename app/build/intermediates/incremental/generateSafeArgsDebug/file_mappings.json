@@ -1,0 +1,1 @@
+[{"navFile":"src\\main\\res\\navigation\\nav_graph.xml","javaFiles":["com.stockscanner.ui.config.ConfigurationFragmentDirections","com.stockscanner.ui.main.MainFragmentDirections","com.stockscanner.ui.auth.LoginFragmentDirections"]}]

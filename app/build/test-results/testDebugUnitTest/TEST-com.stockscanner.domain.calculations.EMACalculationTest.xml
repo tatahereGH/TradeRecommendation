@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.stockscanner.domain.calculations.EMACalculationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-09-29T21:47:00.635Z" hostname="DESKTOP-0GTIS9B" time="0.056">
+  <properties/>
+  <testcase name="EMA calculation should be mathematically correct with formula" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.048"/>
+  <testcase name="EMA calculation should handle edge case of zero prices" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.001"/>
+  <testcase name="EMA calculation should maintain precision for financial data" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.0"/>
+  <testcase name="calculate EMA with constant prices should return constant value" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.001"/>
+  <testcase name="calculate EMA with single price should return that price" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.001"/>
+  <testcase name="calculate EMA with insufficient data should handle gracefully" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.0"/>
+  <testcase name="calculate 200-period EMA with sufficient data should return valid result" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.001"/>
+  <testcase name="calculate EMA with known values should return expected result" classname="com.stockscanner.domain.calculations.EMACalculationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

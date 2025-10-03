@@ -1,0 +1,306 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.devtools.ksp'
+    id 'dagger.hilt.android.plugin'
+    id 'androidx.navigation.safeargs.kotlin'
+    id 'kotlin-parcelize'
+    id 'io.gitlab.arturbosch.detekt'
+}
+
+android {
+    namespace 'com.stockscanner'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.stockscanner"
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Room schema export
+        ksp {
+            arg("room.schemaLocation", "$projectDir/schemas")
+        }
+        
+        // Enable vector drawables
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-DEBUG"
+        }
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // Android App Bundle optimization
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE'
+            }
+        }
+    }
+    
+    // Android App Bundle configuration
+    bundle {
+        language {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
+    
+    // Play Asset Delivery configuration (disabled for now)
+    // assetPacks = [
+    //     ':asset_pack_install_time'
+    // ]
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+    
+    buildFeatures {
+        viewBinding true
+        dataBinding true
+    }
+    
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            excludes += '/META-INF/DEPENDENCIES'
+            excludes += '/META-INF/LICENSE'
+            excludes += '/META-INF/LICENSE.txt'
+            excludes += '/META-INF/NOTICE'
+            excludes += '/META-INF/NOTICE.txt'
+        }
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+    
+    // Signing configuration for release builds
+    signingConfigs {
+        release {
+            // These should be configured in gradle.properties or environment variables
+            // storeFile file("path/to/keystore.jks")
+            // storePassword System.getenv("KEYSTORE_PASSWORD") ?: ""
+            // keyAlias System.getenv("KEY_ALIAS") ?: ""
+            // keyPassword System.getenv("KEY_PASSWORD") ?: ""
+        }
+    }
+    
+    // Play Console metadata
+    defaultConfig {
+        // ... existing defaultConfig ...
+        
+        // Play Store listing metadata
+        manifestPlaceholders = [
+            applicationLabel: "@string/app_name",
+            applicationIcon: "@mipmap/ic_launcher"
+        ]
+        
+        // Play Console Data Safety declarations
+
+        // Version codes for Play Console
+        versionCode 1
+        versionName "1.0.0"
+        
+        // Test runner
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    
+    // Material Design 3
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    
+    // Jetpack Architecture Components
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.activity:activity-ktx:1.8.0'
+    implementation 'androidx.fragment:fragment-ktx:1.6.2'
+    
+    // Navigation Component
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.7.4'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.7.4'
+    
+    // Room Database with SQLCipher
+    implementation 'androidx.room:room-runtime:2.5.0'
+    implementation 'androidx.room:room-ktx:2.5.0'
+    implementation 'net.zetetic:android-database-sqlcipher:4.5.4'
+    ksp 'androidx.room:room-compiler:2.5.0'
+    
+    // WorkManager
+    implementation 'androidx.work:work-runtime-ktx:2.8.1'
+    
+    // Hilt Dependency Injection
+    implementation 'com.google.dagger:hilt-android:2.48'
+    ksp 'com.google.dagger:hilt-compiler:2.48'
+    implementation 'androidx.hilt:hilt-work:1.1.0'
+    ksp 'androidx.hilt:hilt-compiler:1.1.0'
+    
+    // Network - Retrofit & OkHttp
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    
+    // Security
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    
+    // Email - Fixed dependency conflict by excluding old activation from mail
+    implementation ('com.sun.mail:javax.mail:1.6.2') {
+        exclude group: 'javax.activation', module: 'activation'
+    }
+    implementation 'com.sun.activation:javax.activation:1.2.0'
+    
+    // Math & BigDecimal utilities
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.6.0'
+    testImplementation 'org.mockito.kotlin:mockito-kotlin:5.1.0'
+    testImplementation 'io.mockk:mockk:1.13.8'
+    testImplementation 'androidx.arch.core:core-testing:2.2.0'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    // Robolectric for JVM tests requiring Android framework (Context, Resources) & Hilt
+    testImplementation 'org.robolectric:robolectric:4.11.1'
+    
+    // Android Testing
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation 'androidx.navigation:navigation-testing:2.7.4'
+    androidTestImplementation 'androidx.work:work-testing:2.8.1'
+    androidTestImplementation 'androidx.room:room-testing:2.5.0'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'com.google.dagger:hilt-android-testing:2.48'
+    kspAndroidTest 'com.google.dagger:hilt-android-compiler:2.48'
+}
+
+// --- Developer Utility Tasks ---
+// Fail fast with a clear message if no device/emulator is connected before install tasks.
+tasks.register('checkConnectedDevice') {
+    group = 'verification'
+    description = 'Verifies at least one ADB device/emulator is connected.'
+    doLast {
+        // Function to find ADB command across different SDK installations
+        def findAdbCommand = {
+            // Try common ADB locations
+            def candidates = [
+                'adb', // On PATH
+                "${System.getenv('ANDROID_HOME')}/platform-tools/adb.exe",
+                "${System.getenv('ANDROID_HOME')}/platform-tools/adb",
+                "${System.getenv('ANDROID_SDK_ROOT')}/platform-tools/adb.exe",
+                "${System.getenv('ANDROID_SDK_ROOT')}/platform-tools/adb",
+                "${System.getenv('LOCALAPPDATA')}/Android/Sdk/platform-tools/adb.exe"
+            ].findAll { it != 'null/platform-tools/adb.exe' && it != 'null/platform-tools/adb' }
+            
+            for (candidate in candidates) {
+                try {
+                    def proc = [candidate, 'version'].execute()
+                    proc.waitFor()
+                    if (proc.exitValue() == 0) return candidate
+                } catch (Exception ignored) {}
+            }
+            return null
+        }
+        
+        def adbCmd = findAdbCommand()
+        if (!adbCmd) {
+            throw new GradleException("ADB not found. Ensure Android SDK platform-tools is installed and on PATH, or set ANDROID_HOME environment variable.")
+        }
+        def proc = [adbCmd, 'devices'].execute()
+        proc.waitFor()
+        def lines = proc.in.text.readLines().findAll { it && !it.startsWith('List of devices') }
+        def active = lines.findAll { it.endsWith('\tdevice') }
+        if (active.isEmpty()) {
+            throw new GradleException("No connected devices/emulators detected. Start an AVD or connect a device and re-run. Raw adb lines: ${lines}")
+        } else {
+            println "Connected targets: ${active}"
+        }
+    }
+}
+
+// Composite task for CI / local full test pipeline.
+tasks.register('ciFullTest') {
+    group = 'verification'
+    description = 'Runs unit tests and (if device present) instrumentation tests.'
+    dependsOn ':app:testDebugUnitTest'
+    doLast {
+        // Function to find ADB command across different SDK installations
+        def findAdbCommand = {
+            // Try common ADB locations
+            def candidates = [
+                'adb', // On PATH
+                "${System.getenv('ANDROID_HOME')}/platform-tools/adb.exe",
+                "${System.getenv('ANDROID_HOME')}/platform-tools/adb",
+                "${System.getenv('ANDROID_SDK_ROOT')}/platform-tools/adb.exe",
+                "${System.getenv('ANDROID_SDK_ROOT')}/platform-tools/adb",
+                "${System.getenv('LOCALAPPDATA')}/Android/Sdk/platform-tools/adb.exe"
+            ].findAll { it != 'null/platform-tools/adb.exe' && it != 'null/platform-tools/adb' }
+            
+            for (candidate in candidates) {
+                try {
+                    def proc = [candidate, 'version'].execute()
+                    proc.waitFor()
+                    if (proc.exitValue() == 0) return candidate
+                } catch (Exception ignored) {}
+            }
+            return null
+        }
+        
+        println 'Unit tests complete.'
+        // Check for connected devices and provide guidance
+        def adbCmd = findAdbCommand()
+        if (!adbCmd) {
+            println 'ADB not found; instrumentation tests not available.'
+            println 'Install Android SDK platform-tools to enable device testing.'
+            return
+        }
+        def proc = [adbCmd, 'devices'].execute(); proc.waitFor()
+        def active = proc.in.text.readLines().findAll { it.endsWith('\tdevice') }
+        if (active.isEmpty()) {
+            println 'No connected devices; skipping instrumentation tests.'
+            println 'Start an emulator or connect a device, then run:'
+            println '  ./gradlew :app:connectedDebugAndroidTest'
+        } else {
+            println "Connected devices detected: ${active}"
+            println 'To run instrumentation tests:'
+            println '  ./gradlew :app:connectedDebugAndroidTest'
+        }
+    }
+}

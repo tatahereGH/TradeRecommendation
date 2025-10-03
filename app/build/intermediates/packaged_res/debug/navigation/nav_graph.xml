@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/configurationFragment">
+
+    <fragment
+        android:id="@+id/configurationFragment"
+        android:name="com.stockscanner.ui.config.ConfigurationFragment"
+        android:label="@string/configuration_screen_title"
+        tools:layout="@layout/fragment_configuration">
+        <action
+            android:id="@+id/action_config_to_main"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.stockscanner.ui.main.MainFragment"
+        android:label="@string/main_screen_title"
+        tools:layout="@layout/fragment_main">
+        <action
+            android:id="@+id/action_main_to_configuration"
+            app:destination="@id/configurationFragment" />
+        <action
+            android:id="@+id/action_main_to_login"
+            app:destination="@id/loginFragment" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.stockscanner.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_main"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    
+</navigation>

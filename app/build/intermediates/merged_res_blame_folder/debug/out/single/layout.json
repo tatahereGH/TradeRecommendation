@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.stockscanner.app-mergeDebugResources-60:/layout/fragment_biometric_setup.xml",
+        "source": "com.stockscanner.app-main-63:/layout/fragment_biometric_setup.xml"
+    },
+    {
+        "merged": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-mergeDebugResources-60:\\layout\\fragment_main.xml",
+        "source": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-main-63:\\layout\\fragment_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-mergeDebugResources-60:\\layout\\fragment_configuration.xml",
+        "source": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-main-63:\\layout\\fragment_configuration.xml"
+    },
+    {
+        "merged": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-mergeDebugResources-60:\\layout\\item_scan_result.xml",
+        "source": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-main-63:\\layout\\item_scan_result.xml"
+    },
+    {
+        "merged": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-mergeDebugResources-60:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\khanf\\.gradle\\daemon\\8.13\\com.stockscanner.app-main-63:\\layout\\activity_main.xml"
+    }
+]

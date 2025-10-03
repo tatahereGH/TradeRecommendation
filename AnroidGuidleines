@@ -1,0 +1,222 @@
+# Android Development Guidelines - Weekly Stock Scanner
+
+## Target Platform Requirements
+- **Minimum SDK**: Android 8.0 (API level 26)
+- **Target SDK**: Android 14 (API level 34)
+- **Compile SDK**: Latest stable (API level 34+)
+- **Architecture**: MVVM with Repository pattern
+- **Language**: Kotlin (preferred) or Java
+
+## Material Design 3 Requirements
+
+### UI Components
+- Use Material Design 3 components exclusively
+- **Colors**: Follow Material You dynamic color theming
+- **Typography**: Roboto font family with Material Design type scale
+- **Buttons**: Material buttons with proper elevation and ripple effects
+- **Text Fields**: Material text fields with proper validation states
+- **Navigation**: Bottom navigation or navigation drawer as appropriate
+- **Progress Indicators**: Material circular and linear progress indicators
+
+### Layout Guidelines
+- **Screen Density**: Support all densities (ldpi to xxxhdpi)
+- **Screen Sizes**: Phone (320dp+) and tablet (600dp+) layouts
+- **Orientation**: Support both portrait and landscape
+- **Safe Areas**: Respect system bars and notches
+- **Accessibility**: Minimum touch target 48dp, proper content descriptions
+
+## Security Requirements
+
+### Android Keystore Integration
+- Store API keys and credentials in Android Keystore
+- Use RSA 2048-bit or AES 256-bit encryption
+- Implement proper key rotation and backup strategies
+- Never store credentials in SharedPreferences or files
+
+### Data Protection
+- **Database**: Use SQLCipher for encrypted local database
+- **Network**: Certificate pinning for API communications
+- **Permissions**: Request minimum required permissions
+- **Obfuscation**: Enable ProGuard/R8 code obfuscation
+
+### Authentication
+- Biometric authentication support (fingerprint, face unlock)
+- Session timeout with automatic logout
+- Secure token storage using EncryptedSharedPreferences
+- PIN/password backup authentication method
+
+## Performance Guidelines
+
+### Memory Management
+- Use memory-efficient data structures (SparseArray, etc.)
+- Implement proper lifecycle-aware components
+- Use Glide/Coil for image loading with caching
+- Monitor memory usage with LeakCanary in debug builds
+
+### Background Processing
+- **WorkManager**: For reliable background tasks (email sending, data sync)
+- **Foreground Service**: For long-running scan operations with user visibility
+- **AlarmManager**: For scheduled scans (if required)
+- Respect Android's background execution limits
+
+### Network Optimization
+- **OkHttp**: HTTP client with connection pooling and caching
+- **Retrofit**: Type-safe REST client for API integration
+- **Offline Support**: Cache critical data for offline access
+- **Network Security Config**: Proper certificate and domain validation
+
+## Architecture Components
+
+### MVVM Pattern Implementation
+```
+UI Layer (Activities/Fragments)
+    ↓
+ViewModel (Lifecycle-aware)
+    ↓
+Repository (Data abstraction)
+    ↓
+Data Sources (Room DB + Remote API)
+```
+
+### Required Jetpack Libraries
+- **Lifecycle**: ViewModel, LiveData, Lifecycle-aware components
+- **Room**: Local database with SQLCipher encryption
+- **WorkManager**: Background task scheduling
+- **Navigation**: Single-activity navigation with fragments
+- **DataBinding/ViewBinding**: Type-safe view references
+- **Hilt/Dagger**: Dependency injection
+
+### Data Layer
+- **Room Database**: Encrypted with SQLCipher
+- **Repository Pattern**: Single source of truth
+- **Data Classes**: Kotlin data classes for models
+- **Type Converters**: For complex data types (Date, List, etc.)
+
+## Testing Strategy
+
+### Unit Testing
+- **Framework**: JUnit 5 with Mockito or MockK
+- **Coverage**: Minimum 80% for business logic
+- **Test Doubles**: Mock external dependencies (API, database)
+- **Assertions**: Use Truth library for readable assertions
+
+### UI Testing
+- **Espresso**: For UI interaction testing
+- **Fragment Testing**: Isolated fragment testing
+- **Navigation Testing**: Test navigation flows
+- **Accessibility Testing**: Test with TalkBack enabled
+
+### Integration Testing
+- **Room Testing**: In-memory database testing
+- **Network Testing**: MockWebServer for API testing
+- **WorkManager Testing**: Background task testing
+- **End-to-End**: Critical user flows testing
+
+## Security Testing
+- **Static Analysis**: SonarQube, Android Lint security rules
+- **Dynamic Analysis**: OWASP ZAP for API security
+- **Penetration Testing**: Third-party security audit
+- **Code Obfuscation**: Verify obfuscation effectiveness
+
+## Build Configuration
+
+### Gradle Setup
+```gradle
+android {
+    compileSdk 34
+    defaultConfig {
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+        }
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+```
+
+### Required Dependencies
+- Material Design: `com.google.android.material:material:1.10.0`
+- Lifecycle: `androidx.lifecycle:lifecycle-*:2.7.0`
+- Room + SQLCipher: `androidx.room:room-*:2.5.0` + `net.zetetic:android-database-sqlcipher:4.5.4`
+- WorkManager: `androidx.work:work-runtime-ktx:2.8.1`
+- Retrofit + OkHttp: `com.squareup.retrofit2:retrofit:2.9.0`
+- Hilt: `com.google.dagger:hilt-android:2.48`
+
+## Deployment Guidelines
+
+### Release Preparation
+- **App Signing**: Use Android App Bundle (.aab) format
+- **Key Management**: Store signing keys securely, enable Play App Signing
+- **Versioning**: Semantic versioning (MAJOR.MINOR.PATCH)
+- **Metadata**: Proper app name, description, and screenshots
+
+### Play Store Requirements
+- **Target API**: Must target latest API level (within 1 year)
+- **Permissions**: Justify all requested permissions
+- **Privacy Policy**: Required for apps handling personal data
+- **Data Safety**: Complete Play Console data safety form
+
+### Monitoring and Analytics
+- **Crashlytics**: Crash reporting and analysis
+- **Firebase Analytics**: User behavior and app performance
+- **Play Vitals**: Monitor ANRs, crashes, and performance
+- **Performance Monitoring**: Network, startup, and screen rendering metrics
+
+## Maintenance Guidelines
+
+### Code Quality
+- **Kotlin Style**: Follow official Kotlin coding conventions
+- **Linting**: Android Lint + Detekt for Kotlin
+- **Code Review**: All changes require peer review
+- **Documentation**: KDoc for public APIs and complex logic
+
+### Version Control
+- **Git Flow**: Feature branches with pull requests
+- **Commit Messages**: Conventional commits format
+- **Tags**: Tag all release versions
+- **Branches**: main (production), develop (integration), feature/* (development)
+
+### CI/CD Pipeline
+- **Build**: Automated builds on all branches
+- **Testing**: Run all tests on pull requests
+- **Quality Gates**: Minimum test coverage and code quality checks
+- **Deployment**: Automated release to Play Store internal track
+
+## Financial App Specific Requirements
+
+### Data Accuracy
+- Use BigDecimal for all financial calculations
+- Implement proper rounding strategies
+- Validate all numeric inputs
+- Handle edge cases (null, zero, negative values)
+
+### Regulatory Compliance
+- Data retention policies compliance
+- User consent management
+- Audit trail for all user actions
+- Secure data deletion capabilities
+
+### User Experience
+- Loading states for all network operations
+- Error handling with user-friendly messages
+- Offline mode for critical features
+- Accessibility support (minimum AA compliance)
+
+## Performance Benchmarks
+- **App Startup**: Cold start < 2 seconds, warm start < 1 second
+- **UI Responsiveness**: 60fps with <16ms frame rendering
+- **Memory Usage**: < 100MB baseline, < 200MB during peak usage
+- **Network**: Retry logic with exponential backoff, 30-second timeouts
+- **Battery**: Minimal impact when app is backgrounded

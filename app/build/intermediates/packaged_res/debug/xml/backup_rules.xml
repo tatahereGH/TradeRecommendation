@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude sensitive financial data from backup -->
+    <exclude domain="database" />
+    <exclude domain="sharedpref" path="encrypted_prefs" />
+    <exclude domain="sharedpref" path="androidx.security.crypto.EncryptedFile" />
+    <!-- Allow app settings backup -->
+    <include domain="sharedpref" path="app_settings.xml" />
+</full-backup-content>

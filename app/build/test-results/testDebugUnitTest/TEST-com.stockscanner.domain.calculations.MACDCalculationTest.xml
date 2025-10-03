@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.stockscanner.domain.calculations.MACDCalculationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-09-29T21:47:00.701Z" hostname="DESKTOP-0GTIS9B" time="0.209">
+  <properties/>
+  <testcase name="calculate MACD with known values should return expected result" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.026"/>
+  <testcase name="MACD components should maintain financial precision" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.015"/>
+  <testcase name="MACD histogram crossover detection" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.004"/>
+  <testcase name="MACD with trending up prices should show positive MACD line" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.004"/>
+  <testcase name="MACD with sideways prices should show MACD line near zero" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.013"/>
+  <testcase name="MACD calculation should use correct EMA periods" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.027"/>
+  <testcase name="MACD signal line should be EMA of MACD line" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.007"/>
+  <testcase name="MACD with insufficient data should return null or throw" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.091"/>
+  <testcase name="MACD with trending down prices should show negative MACD line" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.007"/>
+  <testcase name="MACD histogram should equal MACD line minus signal line" classname="com.stockscanner.domain.calculations.MACDCalculationTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

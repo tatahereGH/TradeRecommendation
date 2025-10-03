@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.stockscanner.data.repository.AuthenticationRepositoryTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2025-09-29T21:47:00.461Z" hostname="DESKTOP-0GTIS9B" time="0.0">
+  <properties/>
+  <testcase name="placeholder" classname="com.stockscanner.data.repository.AuthenticationRepositoryTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

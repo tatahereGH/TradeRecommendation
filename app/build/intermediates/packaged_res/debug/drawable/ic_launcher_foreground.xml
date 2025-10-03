@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Background Circle -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0"/>
+    
+    <!-- Stock Chart Icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,70L40,60L50,55L60,50L70,45L78,40L78,75L30,75Z"
+        android:fillAlpha="0.8"/>
+    
+    <!-- Trending Arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,35L75,35L75,45L70,40L78,32L86,40L81,45L81,35L91,35L91,25L65,25Z"/>
+    
+</vector>
